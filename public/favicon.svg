@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#010c1a" stroke="#00e5ff" stroke-width="2"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#00bcd4" stroke-width="1" opacity="0.5"/>
+  <!-- Crystal shape -->
+  <polygon points="32,10 22,32 32,42 42,32" fill="#00e5ff" opacity="0.8"/>
+  <polygon points="32,10 32,42 42,32" fill="#0099cc" opacity="0.9"/>
+  <!-- Glow -->
+  <circle cx="32" cy="28" r="6" fill="white" opacity="0.3"/>
+</svg>
