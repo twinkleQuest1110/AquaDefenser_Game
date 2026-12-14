@@ -1617,17 +1617,313 @@ button { cursor: pointer; border: none; outline: none; font-family: var(--font-b
 ::-webkit-scrollbar-thumb:hover { background: rgba(0,180,220,0.5); }
 
 /* ============================================================
-   RESPONSIVE
+   RESPONSIVE – Mobile-first, production-ready
    ============================================================ */
+
+/* ── Tablet: 481px – 1100px ──────────────────────────────── */
 @media (max-width: 1100px) {
-  .menu-layout { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
+  /* Menu */
+  .menu-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 20px;
+    max-width: 540px;
+    overflow-y: auto;
+    max-height: 100vh;
+  }
   .menu-title  { font-size: 48px; }
   .menu-brand-panel { align-items: center; text-align: center; }
-  .difficulty-main { grid-template-columns: 1fr; }
-  .results-card { min-width: 90vw; padding: 32px 24px; }
+  .menu-crystal-wrap { margin: 8px auto; }
+
+  /* Difficulty */
+  .difficulty-main   { grid-template-columns: 1fr; }
+  .difficulty-content { max-width: 540px; padding: 24px 16px; }
+
+  /* Results */
+  .results-card  { min-width: 90vw; padding: 28px 20px; }
+  .results-stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Welcome */
+  .welcome-content { min-width: 90vw; padding: 36px 28px; }
 }
-@media (max-height: 720px) {
-  .hud { min-height: 52px; }
-  .tower-panel { max-height: 115px; padding: 6px 12px; }
-  .tower-card  { min-width: 115px; padding: 7px 8px; }
+
+/* ── Tablet portrait: ≤ 768px ────────────────────────────── */
+@media (max-width: 768px) {
+  /* Welcome */
+  .welcome-title      { font-size: 38px; gap: 10px; }
+  .welcome-content    { padding: 28px 20px; gap: 20px; min-width: 92vw; }
+  .welcome-greeting   { font-size: 17px; }
+
+  /* Menu */
+  .menu-layout        { padding: 20px 16px; }
+  .menu-title         { font-size: 40px; }
+  .menu-player-name   { font-size: 15px; }
+  .menu-stats-row     { flex-wrap: wrap; }
+  .menu-stat-chip     { min-width: 80px; }
+  .menu-btn           { padding: 12px 16px; font-size: 12px; }
+
+  /* Difficulty */
+  .difficulty-title   { font-size: 20px; }
+  .diff-card          { padding: 14px 16px; }
+  .diff-card-label    { font-size: 14px; }
+  .diff-start-btn     { padding: 13px 16px; font-size: 12px; }
+  .diff-detail-title  { font-size: 17px; }
+
+  /* HUD  — compact horizontal layout */
+  .hud {
+    grid-template-columns: auto 1fr auto;
+    padding: 0 10px;
+    min-height: 54px;
+    gap: 8px;
+  }
+  .hud-hp-block { min-width: 110px; }
+  .hud-hp-bar-track { width: 90px; }
+  .hud-score-block  { display: none; }  /* hide score on tablet to save space */
+  .hud-wave-progress { gap: 2px; }
+  .hud-wave-pip      { width: 14px; }
+  .hud-player-block  { display: none; } /* hidden on tablet */
+  .hud-ctrl-btn      { padding: 5px 9px; font-size: 10px; }
+
+  /* Tower panel */
+  .tower-panel      { flex-wrap: wrap; gap: 8px; max-height: 160px; padding: 8px; }
+  .tower-card       { min-width: 110px; max-width: 125px; padding: 7px; }
+  .tower-card-desc  { display: none; }
+  .selected-tower-panel { min-width: 190px; }
+
+  /* Pause / Results overlays */
+  .pause-card        { padding: 32px 24px; min-width: 88vw; }
+  .results-card      { padding: 24px 16px; }
+  .results-score-value { font-size: 36px; }
+  .results-stats-grid  { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .overlay-btn        { padding: 12px 14px; font-size: 11px; }
+
+  /* Instructions */
+  .instr-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Mobile: ≤ 480px ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  html, body { font-size: 13px; }
+
+  /* Welcome */
+  .welcome-screen     { align-items: flex-start; padding-top: 24px; }
+  .welcome-content    { min-width: 95vw; padding: 22px 16px; gap: 16px; border-radius: 18px; }
+  .welcome-title      { font-size: 30px; gap: 8px; flex-direction: column; align-items: center; }
+  .welcome-title-aqua, .welcome-title-guardians { font-size: 30px; }
+  .welcome-game-label { font-size: 9px; letter-spacing: 3px; }
+  .welcome-tagline    { font-size: 12px; }
+  .welcome-greeting   { font-size: 15px; }
+  .welcome-prompt     { font-size: 12px; }
+  .welcome-input      { padding: 12px 14px; font-size: 14px; }
+  .welcome-continue-btn { padding: 13px 20px; font-size: 13px; letter-spacing: 1.5px; }
+
+  /* Main menu */
+  .menu-layout        { padding: 16px 12px; gap: 16px; max-width: 100vw; }
+  .menu-title         { font-size: 34px; line-height: 0.9; }
+  .menu-game-label    { font-size: 9px; letter-spacing: 2px; }
+  .menu-tagline       { font-size: 12px; }
+  .menu-crystal-wrap  { width: 70px; height: 70px; }
+  .menu-crystal       { font-size: 26px; }
+  .ring-1 { width: 50px; height: 50px; }
+  .ring-2 { width: 60px; height: 60px; }
+  .ring-3 { width: 70px; height: 70px; }
+  .menu-right-panel   { padding: 20px 16px; gap: 14px; border-radius: 18px; }
+  .menu-player-avatar { width: 42px; height: 42px; font-size: 28px; }
+  .menu-player-name   { font-size: 16px; }
+  .menu-player-welcome{ font-size: 10px; }
+  .menu-stats-row     { gap: 6px; }
+  .menu-stat-val      { font-size: 13px; }
+  .menu-stat-lbl      { font-size: 8px; }
+  .menu-btn           { padding: 12px 14px; font-size: 11px; letter-spacing: 1px; }
+  .menu-btn-row       { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .menu-version       { font-size: 9px; }
+
+  /* Difficulty */
+  .difficulty-screen  { overflow-y: auto; align-items: flex-start; }
+  .difficulty-content { padding: 16px 12px; gap: 16px; }
+  .difficulty-title   { font-size: 17px; letter-spacing: 2px; }
+  .difficulty-subtitle{ font-size: 12px; margin-left: 0; }
+  .diff-card          { padding: 12px 14px; border-radius: 10px; }
+  .diff-card-emoji    { font-size: 22px; }
+  .diff-card-label    { font-size: 13px; }
+  .diff-card-desc     { font-size: 11px; }
+  .diff-detail-flavor { font-size: 12px; }
+  .diff-detail-perk   { font-size: 11px; }
+  .diff-start-btn     { padding: 12px 14px; font-size: 12px; letter-spacing: 1px; }
+
+  /* Game screen — stack vertically, canvas stretches full width */
+  .game-screen        { overflow: hidden; }
+  .canvas-wrapper     { width: 100%; }
+  .game-canvas        { width: 100% !important; height: auto !important; touch-action: none; }
+
+  /* HUD — single compact row */
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    min-height: 48px;
+    gap: 4px;
+  }
+  .hud-left    { gap: 10px; }
+  .hud-center  { order: 3; width: 100%; justify-content: center; padding: 2px 0; border-top: 1px solid rgba(0,180,220,0.1); }
+  .hud-right   { gap: 8px; }
+
+  /* HP bar smaller on mobile */
+  .hud-hp-block   { min-width: 90px; }
+  .hud-hp-bar-track { width: 70px; height: 5px; }
+  .hud-hp-value   { font-size: 11px; }
+  .hud-block-label { font-size: 8px; letter-spacing: 1px; }
+  .hud-coin-value  { font-size: 14px; }
+  .hud-score-block { display: none; }
+  .hud-enemies-block { display: none; }
+  .hud-player-block  { display: none; }
+
+  /* Wave pips — smaller on mobile */
+  .hud-wave-progress { gap: 2px; }
+  .hud-wave-pip      { width: 10px; height: 3px; }
+  .hud-wave-label    { font-size: 10px; }
+  .hud-wave-name     { display: none; }
+  .hud-countdown-num { font-size: 20px; }
+  .hud-ctrl-btn      { padding: 5px 8px; font-size: 10px; gap: 2px; }
+
+  /* Tower panel — horizontal scrollable row of compact cards */
+  .tower-panel {
+    padding: 6px 8px;
+    gap: 6px;
+    min-height: 80px;
+    max-height: 100px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tower-panel-header { display: none; }  /* hide label on mobile */
+  .tower-shop         { gap: 6px; }
+  .tower-card {
+    min-width: 70px;
+    max-width: 80px;
+    padding: 6px;
+    gap: 3px;
+    border-radius: 8px;
+    touch-action: manipulation;
+  }
+  .tower-card-icon  { font-size: 18px; }
+  .tower-card-name  { font-size: 8px; }
+  .tower-card-desc  { display: none; }
+  .tower-card-stats { display: none; }  /* hide stat bars on tiny cards */
+  .tower-card-cost  { font-size: 10px; }
+  .tower-card-top   { gap: 4px; }
+  .placement-hint   { font-size: 10px; padding: 2px 0; }
+  .ph-dot           { display: none; }
+
+  /* Selected tower panel — full-width pop-up style */
+  .selected-tower-panel {
+    position: fixed;
+    bottom: 86px;
+    left: 8px; right: 8px;
+    min-width: 0;
+    max-width: none;
+    z-index: 50;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(1,10,28,0.96);
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+  }
+  .stp-name     { font-size: 10px; }
+  .stp-desc     { display: none; }
+  .stp-stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .stp-upgrade-preview { display: none; }
+
+  /* Overlays — full screen on mobile */
+  .overlay-screen { align-items: flex-end; }
+  .pause-card {
+    min-width: 100vw;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 32px;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  .results-screen  { align-items: flex-end; }
+  .results-card {
+    min-width: 100vw;
+    max-width: 100vw;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 16px 32px;
+    animation: slideUp 0.35s ease;
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+  .results-title    { font-size: 20px; letter-spacing: 2px; }
+  .results-score-value { font-size: 32px; }
+  .results-stats-grid  { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .results-stat        { padding: 8px 4px; }
+  .results-stat-icon   { font-size: 15px; }
+  .results-stat-value  { font-size: 12px; }
+  .results-stat-label  { font-size: 8px; }
+  .results-actions     { gap: 8px; }
+  .results-btn         { padding: 12px 12px; font-size: 11px; gap: 6px; }
+
+  /* Instructions */
+  .instructions-screen { padding: 20px 12px; }
+  .instr-title          { font-size: 20px; }
+  .instr-grid           { grid-template-columns: 1fr; }
+  .instr-section        { padding: 14px; }
+
+  /* Settings */
+  .settings-label { font-size: 13px; }
+}
+
+/* ── Very small phones: ≤ 360px ──────────────────────────── */
+@media (max-width: 360px) {
+  .welcome-title      { font-size: 26px; }
+  .menu-title         { font-size: 28px; }
+  .hud-hp-bar-track   { width: 55px; }
+  .tower-card         { min-width: 62px; max-width: 72px; }
+  .results-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Landscape mobile: short viewport ───────────────────── */
+@media (max-height: 500px) and (max-width: 900px) {
+  .welcome-screen   { align-items: center; padding: 0; }
+  .welcome-content  { padding: 16px; gap: 10px; max-height: 98vh; overflow-y: auto; border-radius: 12px; }
+  .welcome-title    { font-size: 24px; }
+  .menu-layout      { max-height: 98vh; overflow-y: auto; padding: 12px; }
+  .hud              { min-height: 42px; padding: 2px 8px; }
+  .tower-panel      { max-height: 76px; min-height: 76px; }
+  .canvas-wrapper   { flex: 1; min-height: 0; }
+  .results-screen   { align-items: center; }
+  .results-card     {
+    border-radius: 16px;
+    min-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .pause-card       { border-radius: 16px; min-width: 80vw; padding: 20px; }
+}
+
+/* ── Touch target minimum sizes ─────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* All buttons get a minimum 44px touch target */
+  .menu-btn, .overlay-btn, .results-btn,
+  .diff-start-btn, .welcome-continue-btn,
+  .hud-ctrl-btn, .stp-btn, .back-btn {
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tower-card {
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Prevent callout on long-press */
+  .game-canvas { -webkit-touch-callout: none; user-select: none; }
+}
+

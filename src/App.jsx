@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { GAME_STATE } from './utils/constants.js';
 import { useGame } from './hooks/useGame.js';
+import { audioEngine } from './utils/audio.js';
 
 import WelcomeScreen   from './components/WelcomeScreen.jsx';
 import MainMenu        from './components/MainMenu.jsx';
@@ -59,6 +60,8 @@ export default function App() {
 
   // Welcome → Menu
   const handleWelcomeContinue = useCallback((name) => {
+    audioEngine.resume();
+    audioEngine.playConfirm();
     commitPlayerName(name);
     setGameState(GAME_STATE.MENU);
   }, [commitPlayerName, setGameState]);
@@ -74,6 +77,7 @@ export default function App() {
   }, [chooseDifficulty]);
 
   const handleStartBattle = useCallback(() => {
+    audioEngine.resume();
     if (engineRef.current) { engineRef.current.stop(); engineRef.current = null; }
     startGame();
   }, [engineRef, startGame]);

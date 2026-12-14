@@ -1,8 +1,7 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 import { CANVAS_WIDTH, CANVAS_HEIGHT } from '../utils/constants.js';
 import GameHUD from './GameHUD.jsx';
 import TowerPanel from './TowerPanel.jsx';
-import { useRef } from 'react';
 
 export default function GameScreen({
   engineRef, initEngine,
@@ -23,39 +22,36 @@ export default function GameScreen({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || engineRef.current) return;
-
     initEngine(canvas);
     engineRef.current?.start();
-
     return () => {
       engineRef.current?.stop();
       engineRef.current = null;
     };
   }, []); // eslint-disable-line
 
-  // ── Canvas mouse events ──────────────────────────────────
-  const getCanvasPos = useCallback((e) => {
+  // ── Coordinate scaling (canvas logical vs CSS size) ──────
+  const getCanvasPos = useCallback((clientX, clientY) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect   = canvas.getBoundingClientRect();
-    const scaleX = CANVAS_WIDTH  / rect.width;
-    const scaleY = CANVAS_HEIGHT / rect.height;
     return {
-      x: (e.clientX - rect.left) * scaleX,
-      y: (e.clientY - rect.top)  * scaleY,
+      x: (clientX - rect.left)  * (CANVAS_WIDTH  / rect.width),
+      y: (clientY - rect.top)   * (CANVAS_HEIGHT / rect.height),
     };
   }, []);
 
-  const handleCanvasClick = useCallback((e) => {
+  // ── Mouse events ─────────────────────────────────────────
+  const handleMouseClick = useCallback((e) => {
     if (!engineRef.current) return;
-    const { x, y } = getCanvasPos(e);
+    const { x, y } = getCanvasPos(e.clientX, e.clientY);
     engineRef.current.handleClick(x, y);
     syncSelectedTower();
   }, [getCanvasPos, syncSelectedTower]);
 
   const handleMouseMove = useCallback((e) => {
     if (!engineRef.current) return;
-    const { x, y } = getCanvasPos(e);
+    const { x, y } = getCanvasPos(e.clientX, e.clientY);
     engineRef.current.handleHover(x, y);
   }, [getCanvasPos]);
 
@@ -64,9 +60,51 @@ export default function GameScreen({
     onCancelPlacing();
   }, [onCancelPlacing]);
 
+  // ── Touch events ─────────────────────────────────────────
+  const handleTouchStart = useCallback((e) => {
+    // Prevent page scroll while interacting with the canvas
+    e.preventDefault();
+    if (!engineRef.current) return;
+    const touch = e.touches[0];
+    const { x, y } = getCanvasPos(touch.clientX, touch.clientY);
+    engineRef.current.handleHover(x, y);
+  }, [getCanvasPos]);
+
+  const handleTouchEnd = useCallback((e) => {
+    e.preventDefault();
+    if (!engineRef.current) return;
+    const touch = e.changedTouches[0];
+    const { x, y } = getCanvasPos(touch.clientX, touch.clientY);
+    engineRef.current.handleClick(x, y);
+    syncSelectedTower();
+  }, [getCanvasPos, syncSelectedTower]);
+
+  const handleTouchMove = useCallback((e) => {
+    e.preventDefault();
+    if (!engineRef.current) return;
+    const touch = e.touches[0];
+    const { x, y } = getCanvasPos(touch.clientX, touch.clientY);
+    engineRef.current.handleHover(x, y);
+  }, [getCanvasPos]);
+
+  // Register touch listeners with { passive: false } so we can
+  // call preventDefault() to block page scroll during gameplay
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const opts = { passive: false };
+    canvas.addEventListener('touchstart', handleTouchStart, opts);
+    canvas.addEventListener('touchend',   handleTouchEnd,   opts);
+    canvas.addEventListener('touchmove',  handleTouchMove,  opts);
+    return () => {
+      canvas.removeEventListener('touchstart', handleTouchStart, opts);
+      canvas.removeEventListener('touchend',   handleTouchEnd,   opts);
+      canvas.removeEventListener('touchmove',  handleTouchMove,  opts);
+    };
+  }, [handleTouchStart, handleTouchEnd, handleTouchMove]);
+
   const safeWaveInfo = waveInfo ?? {
-    current: wave, total: 10,
-    state: 'IN_PROGRESS', countdown: 0, label: '',
+    current: wave, total: 10, state: 'IN_PROGRESS', countdown: 0, label: '',
   };
 
   return (
@@ -95,7 +133,7 @@ export default function GameScreen({
           width={CANVAS_WIDTH}
           height={CANVAS_HEIGHT}
           className="game-canvas"
-          onClick={handleCanvasClick}
+          onClick={handleMouseClick}
           onMouseMove={handleMouseMove}
           onContextMenu={handleContextMenu}
         />

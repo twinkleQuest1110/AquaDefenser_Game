@@ -8,11 +8,12 @@ import {
 import { GameEngine } from '../game/GameEngine.js';
 import {
   getBestScore, saveBestScore, getSettings, saveSettings,
-  incrementStat, getStats,
+  incrementStat,
   getPlayerName, savePlayerName, hasPlayerName,
   getDifficulty, saveDifficulty,
   saveSessionStats,
 } from '../utils/storage.js';
+import { audioEngine } from '../utils/audio.js';
 
 export function useGame() {
   // ── Screen state ──────────────────────────────────────────
@@ -108,6 +109,8 @@ export function useGame() {
     );
 
     engineRef.current = engine;
+    // Apply current sound setting to new engine
+    engine.setSoundEnabled(getSettings().soundEnabled);
   }, [difficultyId]); // eslint-disable-line
 
   // ── Player name ───────────────────────────────────────────
@@ -186,6 +189,11 @@ export function useGame() {
   const updateSettings = useCallback((newSettings) => {
     setSettingsState(newSettings);
     saveSettings(newSettings);
+    // Keep engine in sync when sound is toggled mid-game
+    if (engineRef.current) {
+      engineRef.current.setSoundEnabled(newSettings.soundEnabled);
+    }
+    audioEngine.setEnabled(newSettings.soundEnabled);
   }, []);
 
   const syncSelectedTower = useCallback(() => {

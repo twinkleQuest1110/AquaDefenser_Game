@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Swords, ArrowLeft, ChevronRight, Shield } from 'lucide-react';
 import { DIFFICULTY } from '../utils/constants.js';
+import { audioEngine } from '../utils/audio.js';
 
 const DIFF_LIST = Object.values(DIFFICULTY);
 
@@ -57,7 +58,7 @@ export default function DifficultyScreen({ playerName, currentDiff, onSelect, on
                   style={{ '--diff-color': d.color, '--diff-glow': d.glowColor }}
                   onMouseEnter={() => setHovered(d.id)}
                   onMouseLeave={() => setHovered(null)}
-                  onClick={() => onSelect(d.id)}
+                  onClick={() => { audioEngine.playClick(); onSelect(d.id); }}
                 >
                   <div className="diff-card-emoji">{d.emoji}</div>
                   <div className="diff-card-label">{d.label}</div>
@@ -85,7 +86,7 @@ export default function DifficultyScreen({ playerName, currentDiff, onSelect, on
             <button
               className="diff-start-btn"
               style={{ '--diff-color': diff.color, '--diff-glow': diff.glowColor }}
-              onClick={() => onSelect(currentDiff)}
+              onClick={() => { audioEngine.resume(); audioEngine.playConfirm(); onSelect(currentDiff); }}
             >
               <Swords size={20} />
               Start Battle

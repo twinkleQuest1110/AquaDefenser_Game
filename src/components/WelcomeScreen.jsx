@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ChevronRight, Shield } from 'lucide-react';
+import { audioEngine } from '../utils/audio.js';
 
 export default function WelcomeScreen({ savedName, onContinue }) {
   const [name,    setName]    = useState(savedName || '');
@@ -174,6 +175,8 @@ export default function WelcomeScreen({ savedName, onContinue }) {
       return;
     }
     setError('');
+    audioEngine.resume();
+    audioEngine.playConfirm();
     onContinue(trimmed);
   };
 
